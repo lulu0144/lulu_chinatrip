@@ -1,0 +1,694 @@
+/* ============ 全局基础 ============ */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #FAF6F0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(30, 77, 140, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(160, 130, 109, 0.04) 0%, transparent 50%);
+}
+
+/* ============ 顶部导航 ============ */
+#topNav {
+    background: transparent;
+    backdrop-filter: blur(0);
+}
+
+#topNav.scrolled {
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+#topNav .nav-title,
+#topNav .nav-links a {
+    color: #fff;
+    transition: color .3s;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+#topNav.scrolled .nav-title,
+#topNav.scrolled .nav-links a {
+    color: #2C3E50;
+    text-shadow: none;
+}
+
+#topNav.scrolled .nav-links a:hover {
+    color: #1e4d8c;
+}
+
+/* ============ Hero ============ */
+.hero-bg {
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)),
+        url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/b963bbba-e393-48ab-a9e1-ead0ddcb681f/image_1780024042_2_1.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+    0% { transform: scale(1.05) translateX(0); }
+    100% { transform: scale(1.15) translateX(-2%); }
+}
+
+.badge-glass {
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    color: white;
+    transition: all .3s;
+}
+
+.badge-glass:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.scroll-indicator {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    animation: bounce 2s infinite;
+    transition: all .3s;
+}
+
+.scroll-indicator:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.15);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* 装饰青花瓷纹 */
+.porcelain-pattern {
+    background-image: 
+        radial-gradient(circle, transparent 30%, rgba(255,255,255,0.4) 30%, rgba(255,255,255,0.4) 32%, transparent 32%),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.2) 10px, rgba(255,255,255,0.2) 11px);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============ 概览卡片 ============ */
+.overview-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    border: 1px solid rgba(30, 77, 140, 0.08);
+    transition: all .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.overview-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1e4d8c, #A0826D);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s;
+}
+
+.overview-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(30, 77, 140, 0.12);
+}
+
+.overview-card:hover::before {
+    transform: scaleX(1);
+}
+
+.day-preview {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(30, 77, 140, 0.1);
+    cursor: pointer;
+    position: relative;
+    transition: all .3s;
+}
+
+.day-preview:hover {
+    background: #1e4d8c;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(30, 77, 140, 0.25);
+}
+
+.day-preview:hover .day-number,
+.day-preview:hover h4,
+.day-preview:hover p {
+    color: white;
+}
+
+.day-number {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(30, 77, 140, 0.15);
+    transition: color .3s;
+}
+
+/* ============ 地图按钮 ============ */
+.map-day-btn {
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 2px solid #E8F0F2;
+    border-radius: 0.75rem;
+    text-align: left;
+    transition: all .3s;
+    cursor: pointer;
+    color: #2C3E50;
+}
+
+.map-day-btn:hover {
+    border-color: #1e4d8c;
+    transform: translateX(4px);
+}
+
+.map-day-btn.active {
+    background: #1e4d8c;
+    border-color: #1e4d8c;
+    color: white;
+    box-shadow: 0 8px 20px rgba(30, 77, 140, 0.3);
+}
+
+/* ============ 时间线 ============ */
+.day-section {
+    position: relative;
+}
+
+.day-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.day-tag {
+    display: inline-block;
+    padding: 0.4rem 1.5rem;
+    background: linear-gradient(135deg, #1e4d8c, #0a2a5c);
+    color: white;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    border-radius: 9999px;
+    font-weight: bold;
+}
+
+.timeline {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 6rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #1e4d8c, #A0826D);
+    opacity: 0.25;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    align-items: flex-start;
+}
+
+.timeline-time {
+    flex-shrink: 0;
+    width: 5rem;
+    text-align: center;
+    font-weight: 700;
+    color: #1e4d8c;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-top: 1.5rem;
+    position: relative;
+}
+
+.timeline-time::after {
+    content: '';
+    position: absolute;
+    top: 1.85rem;
+    right: -1.65rem;
+    width: 1rem;
+    height: 1rem;
+    background: white;
+    border: 3px solid #1e4d8c;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item.highlight .timeline-time::after {
+    background: #C73E3A;
+    border-color: #C73E3A;
+    box-shadow: 0 0 0 4px rgba(199, 62, 58, 0.15);
+}
+
+.timeline-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.timeline-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(30, 77, 140, 0.06);
+    transition: all .3s;
+}
+
+.timeline-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(30, 77, 140, 0.12);
+}
+
+.timeline-card.highlighted {
+    border: 2px solid #C73E3A;
+    box-shadow: 0 8px 30px rgba(199, 62, 58, 0.15);
+}
+
+.info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    background: #E8F0F2;
+    color: #1e4d8c;
+    font-size: 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+}
+
+.info-chip i {
+    font-size: 0.9rem;
+}
+
+.info-chip-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+}
+
+/* ============ 住宿卡片 ============ */
+.hotel-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid rgba(30, 77, 140, 0.08);
+    transition: all .4s;
+}
+
+.hotel-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(30, 77, 140, 0.15);
+}
+
+.hotel-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    transition: transform .6s;
+}
+
+.hotel-card:hover .hotel-img {
+    transform: scale(1.05);
+}
+
+.room-card {
+    background: linear-gradient(135deg, #FAF6F0 0%, #E8F0F2 100%);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    border: 1px solid rgba(30, 77, 140, 0.1);
+    transition: all .3s;
+}
+
+.room-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(30, 77, 140, 0.1);
+}
+
+/* ============ 课程卡片 ============ */
+.course-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    transition: all .3s;
+}
+
+.course-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.check-item i {
+    color: #FDE68A;
+    font-size: 1.1rem;
+}
+
+/* ============ 避坑卡片 ============ */
+.tip-card {
+    background: white;
+    padding: 1.75rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all .3s;
+}
+
+.tip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.tip-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* ============ Checklist ============ */
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    user-select: none;
+    transition: all .2s;
+}
+
+.check-box {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #1e4d8c;
+    border-radius: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    font-size: 1rem;
+    transition: all .2s;
+}
+
+.checklist-item input:checked ~ .check-box {
+    background: #1e4d8c;
+    color: white;
+}
+
+.checklist-item input:checked ~ span:last-child {
+    text-decoration: line-through;
+    color: rgba(44, 62, 80, 0.4);
+}
+
+/* ============ 地图自定义标注 ============ */
+.map-marker {
+    position: relative;
+    width: 40px;
+    height: 50px;
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+.map-marker:hover {
+    transform: scale(1.2);
+}
+
+.map-marker-pin {
+    width: 36px;
+    height: 36px;
+    border-radius: 50% 50% 50% 0;
+    background: #1e4d8c;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(30, 77, 140, 0.4);
+    border: 3px solid white;
+}
+
+.map-marker-pin i,
+.map-marker-pin span {
+    color: white;
+    transform: rotate(45deg);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.marker-day-1 .map-marker-pin { background: #1e4d8c; }
+.marker-day-2 .map-marker-pin { background: #C73E3A; }
+.marker-day-3 .map-marker-pin { background: #7A8B5C; }
+.marker-stay .map-marker-pin { background: #A0826D; }
+
+/* 信息窗 */
+.map-info-window {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    min-width: 220px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid rgba(30, 77, 140, 0.1);
+    font-family: "Noto Serif SC", serif;
+}
+
+.map-info-window h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e4d8c;
+    margin-bottom: 0.25rem;
+}
+
+.map-info-window p {
+    font-size: 0.8rem;
+    color: rgba(44, 62, 80, 0.7);
+    line-height: 1.4;
+}
+
+.map-info-window .info-tag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.6rem;
+    background: #E8F0F2;
+    color: #1e4d8c;
+    border-radius: 9999px;
+}
+
+/* ============ 滚动动画 ============ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s, transform .8s;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 1.5rem;
+    }
+    
+    .timeline-item {
+        gap: 1rem;
+    }
+    
+    .timeline-time {
+        width: 3rem;
+        font-size: 0.75rem;
+        padding-top: 1rem;
+    }
+    
+    .timeline-time::after {
+        right: -1.15rem;
+        top: 1.3rem;
+        width: 0.8rem;
+        height: 0.8rem;
+    }
+}
+
+/* ============ Leaflet 自定义标记 ============ */
+.leaflet-custom-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.leaflet-pin {
+    position: relative;
+    width: 40px;
+    height: 50px;
+    transition: transform .25s;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+
+.leaflet-pin:hover {
+    transform: translateY(-4px) scale(1.08);
+}
+
+.leaflet-pin-body {
+    width: 36px;
+    height: 36px;
+    background: var(--pin-color, #1e4d8c);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.leaflet-pin-emoji {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.leaflet-pin-tail {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 12px solid var(--pin-color, #1e4d8c);
+    z-index: 1;
+}
+
+/* Leaflet 弹窗自定义 */
+.leaflet-info-popup .leaflet-popup-content-wrapper {
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid rgba(30, 77, 140, 0.1);
+    padding: 0;
+}
+
+.leaflet-info-popup .leaflet-popup-content {
+    margin: 0;
+    font-family: "Noto Serif SC", serif;
+}
+
+.leaflet-info-popup .leaflet-popup-tip {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Leaflet 容器与字体 */
+.leaflet-container {
+    font-family: "Noto Serif SC", serif;
+    background: #FAF6F0;
+}
+
+/* 酒店大号标记 + 脉冲效果 */
+.leaflet-pin.pin-big {
+    width: 50px;
+    height: 60px;
+}
+
+.leaflet-pin.pin-big .leaflet-pin-body {
+    width: 46px;
+    height: 46px;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 2px var(--pin-color, #A0826D);
+}
+
+.leaflet-pin.pin-big .leaflet-pin-emoji {
+    font-size: 22px;
+}
+
+.leaflet-pin.pin-big .leaflet-pin-tail {
+    top: 40px;
+    border-left-width: 10px;
+    border-right-width: 10px;
+    border-top-width: 14px;
+}
+
+.pin-pulse {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--pin-color, #A0826D);
+    opacity: 0.5;
+    animation: pinPulse 2s ease-out infinite;
+    z-index: 0;
+}
+
+@keyframes pinPulse {
+    0% {
+        transform: translate(-50%, 0) scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(-50%, 0) scale(2.2);
+        opacity: 0;
+    }
+}

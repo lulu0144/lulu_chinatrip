@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景德镇·端午躺平之旅 | 麗枫酒店·6人计划</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'porcelain': '#E8F0F2',
+                        'qinghua': '#1e4d8c',
+                        'qinghua-deep': '#0a2a5c',
+                        'clay': '#A0826D',
+                        'clay-light': '#C4A57B',
+                        'ink': '#2C3E50',
+                        'cream': '#FAF6F0',
+                        'moss': '#7A8B5C',
+                        'cinnabar': '#C73E3A'
+                    },
+                    fontFamily: {
+                        'serif-cn': ['"Noto Serif SC"', 'serif'],
+                        'brush': ['"Ma Shan Zheng"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-serif-cn bg-cream text-ink">
+
+    <!-- 顶部导航 -->
+    <nav id="topNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl font-brush text-qinghua">瓷</span>
+                <span class="text-sm tracking-widest font-medium nav-title">景德镇 · 躺平计划</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm nav-links">
+                <a href="#overview" class="hover:text-qinghua transition">概览</a>
+                <a href="#stay" class="hover:text-qinghua transition">住宿</a>
+                <a href="#map-section" class="hover:text-qinghua transition">地图</a>
+                <a href="#day1" class="hover:text-qinghua transition">Day 1</a>
+                <a href="#day2" class="hover:text-qinghua transition">Day 2</a>
+                <a href="#day3" class="hover:text-qinghua transition">Day 3</a>
+                <a href="#tips" class="hover:text-qinghua transition">避坑</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 主视觉 -->
+    <section class="hero relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="hero-bg absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/60"></div>
+        
+        <div class="absolute top-20 right-10 opacity-20 hidden lg:block">
+            <div class="porcelain-pattern w-40 h-40"></div>
+        </div>
+        <div class="absolute bottom-20 left-10 opacity-20 hidden lg:block">
+            <div class="porcelain-pattern w-32 h-32"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-6 max-w-4xl">
+            <p class="font-brush text-2xl md:text-3xl mb-4 tracking-widest opacity-90">瓷都端午</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-wide">
+                景德镇·陶溪川
+            </h1>
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <div class="h-px w-16 bg-white/60"></div>
+                <span class="text-sm md:text-base tracking-[0.5em] uppercase">Pottery & Slow Life</span>
+                <div class="h-px w-16 bg-white/60"></div>
+            </div>
+            <p class="text-base md:text-xl mb-10 leading-relaxed max-w-2xl mx-auto opacity-95">
+                六人 · 三天两夜 · 以麗枫酒店为家<br/>
+                <span class="text-sm opacity-80">睡到自然醒 · 步行可达陶溪川 · 拒绝特种兵打卡</span>
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 text-sm">
+                <span class="badge-glass"><i class="ri-calendar-line mr-1"></i>端午假期</span>
+                <span class="badge-glass"><i class="ri-team-line mr-1"></i>4女 + 2男</span>
+                <span class="badge-glass"><i class="ri-train-line mr-1"></i>高铁出行</span>
+                <span class="badge-glass"><i class="ri-hotel-line mr-1"></i>麗枫·陶瓷古玩城店</span>
+            </div>
+            <a href="#overview" class="mt-12 inline-block">
+                <div class="scroll-indicator">
+                    <i class="ri-arrow-down-line text-2xl"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 概览 -->
+    <section id="overview" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="font-brush text-3xl text-qinghua mb-2">一程慢旅</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">行程概览</h2>
+                <div class="w-20 h-1 bg-qinghua mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="overview-card">
+                    <div class="text-5xl text-qinghua mb-4"><i class="ri-hotel-line"></i></div>
+                    <h3 class="text-xl font-bold mb-2">住宿据点</h3>
+                    <p class="text-ink/70 text-sm leading-relaxed">麗枫酒店·陶瓷古玩城店<br/>步行 8 分钟到陶溪川街区</p>
+                </div>
+                <div class="overview-card">
+                    <div class="text-5xl text-qinghua mb-4"><i class="ri-time-line"></i></div>
+                    <h3 class="text-xl font-bold mb-2">时长</h3>
+                    <p class="text-ink/70 text-sm leading-relaxed">3天2夜 · 端午假期<br/>不请假，刚刚好</p>
+                </div>
+                <div class="overview-card">
+                    <div class="text-5xl text-qinghua mb-4"><i class="ri-heart-line"></i></div>
+                    <h3 class="text-xl font-bold mb-2">核心诉求</h3>
+                    <p class="text-ink/70 text-sm leading-relaxed">躺平 · 做手工 · 聊天<br/>陶溪川+陶阳里两条主线</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="day-preview" data-day="1">
+                    <span class="day-number">01</span>
+                    <h4 class="text-lg font-bold mb-2">抵达 · 夜游</h4>
+                    <p class="text-sm text-ink/60">高铁 → 麗枫 → 陶溪川夜市</p>
+                </div>
+                <div class="day-preview" data-day="2">
+                    <span class="day-number">02</span>
+                    <h4 class="text-lg font-bold mb-2">手工 · 漫游</h4>
+                    <p class="text-sm text-ink/60">陶艺课 → 陶阳里 → 瓷宴晚餐 → 老舍茶馆</p>
+                </div>
+                <div class="day-preview" data-day="3">
+                    <span class="day-number">03</span>
+                    <h4 class="text-lg font-bold mb-2">观展 · 返程</h4>
+                    <p class="text-sm text-ink/60">御窑博物馆 → 江西菜 → 高铁</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 住宿 -->
+    <section id="stay" class="py-24 px-6 bg-gradient-to-b from-porcelain/40 to-cream">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-brush text-3xl text-qinghua mb-2">已锁定</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">我们的住宿</h2>
+                <p class="text-ink/60 mt-3 max-w-2xl mx-auto">这次的"家"在陶溪川旁，三天行程都围绕这里展开。</p>
+            </div>
+
+            <!-- 酒店主卡片 -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-qinghua/10 mb-10">
+                <div class="md:flex">
+                    <div class="md:w-1/2 h-72 md:h-auto bg-cover bg-center relative" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/886b6b0d-cef6-4960-a435-8efd6b1a7c1f/image_1780034538_1_1.jpg')">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-cinnabar text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg">✓ 已预订</span>
+                            <span class="bg-white/95 text-qinghua text-xs px-3 py-1.5 rounded-full font-bold">麗枫·陶瓷古玩城店</span>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-8 md:p-10">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="ri-vip-crown-2-line text-yellow-500 text-xl"></i>
+                            <span class="text-xs tracking-widest text-qinghua font-bold">OUR HOTEL</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2">麗枫酒店</h3>
+                        <p class="text-ink/60 text-sm mb-4">景德镇陶溪川文创街区陶瓷古玩城店</p>
+                        <p class="text-sm text-ink/70 leading-relaxed mb-6">
+                            <i class="ri-map-pin-2-line text-qinghua"></i> 江西省景德镇市珠山区曙光路国际陶瓷广场 C 栋 28-30 号
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <div class="flex items-center gap-2 text-sm bg-porcelain/40 rounded-lg p-3">
+                                <span class="text-2xl">🚄</span>
+                                <div>
+                                    <p class="text-xs text-ink/50">距景德镇北站</p>
+                                    <p class="font-bold text-qinghua">8km · 25min</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm bg-porcelain/40 rounded-lg p-3">
+                                <span class="text-2xl">🎨</span>
+                                <div>
+                                    <p class="text-xs text-ink/50">距陶溪川街区</p>
+                                    <p class="font-bold text-qinghua">2km · 步行 25min</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm bg-porcelain/40 rounded-lg p-3">
+                                <span class="text-2xl">🏛️</span>
+                                <div>
+                                    <p class="text-xs text-ink/50">距御窑博物馆</p>
+                                    <p class="font-bold text-qinghua">3km · 打车 8min</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm bg-porcelain/40 rounded-lg p-3">
+                                <span class="text-2xl">🍜</span>
+                                <div>
+                                    <p class="text-xs text-ink/50">周边餐厅</p>
+                                    <p class="font-bold text-qinghua">步行 5min 内 30+</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <span class="info-chip"><i class="ri-snowflake-line"></i> 强冷空调</span>
+                            <span class="info-chip"><i class="ri-wifi-line"></i> 高速 WiFi</span>
+                            <span class="info-chip"><i class="ri-cup-line"></i> 含早</span>
+                            <span class="info-chip"><i class="ri-shield-check-line"></i> 连锁稳定</span>
+                            <span class="info-chip"><i class="ri-shopping-bag-line"></i> 楼下古玩城</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 房型分配 -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-10 border border-qinghua/10">
+                <h3 class="text-xl font-bold mb-6 text-center"><i class="ri-home-4-line text-qinghua"></i> 推荐房型分配</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="room-card">
+                        <div class="text-3xl mb-2">💑</div>
+                        <h4 class="font-bold">大床房 · 1</h4>
+                        <p class="text-sm text-ink/60">情侣 1</p>
+                    </div>
+                    <div class="room-card">
+                        <div class="text-3xl mb-2">💑</div>
+                        <h4 class="font-bold">大床房 · 2</h4>
+                        <p class="text-sm text-ink/60">情侣 2</p>
+                    </div>
+                    <div class="room-card">
+                        <div class="text-3xl mb-2">👯‍♀️</div>
+                        <h4 class="font-bold">双床房</h4>
+                        <p class="text-sm text-ink/60">单身女生 ×2</p>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-ink/60 mt-6">3 间房 · 共 6 人 · <strong class="text-qinghua">建议指定相邻楼层</strong></p>
+            </div>
+
+            <!-- 地理优势 -->
+            <div class="bg-gradient-to-br from-qinghua to-qinghua-deep text-white rounded-2xl p-8 shadow-xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="ri-compass-3-line text-yellow-300 text-3xl"></i>
+                    <h3 class="text-2xl font-bold">为什么这家位置完美</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div>
+                        <p class="font-bold text-yellow-300 mb-1"><i class="ri-walk-line"></i> 步行就到陶溪川</p>
+                        <p class="text-sm text-white/80 leading-relaxed">傍晚去夜市不用打车，吃完散步回来消食，超惬意。</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-yellow-300 mb-1"><i class="ri-restaurant-line"></i> 餐饮密集区</p>
+                        <p class="text-sm text-white/80 leading-relaxed">曙光路+通站路一带，景德菜馆扎堆，不用赶时间。</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-yellow-300 mb-1"><i class="ri-taxi-line"></i> 打车任何点都近</p>
+                        <p class="text-sm text-white/80 leading-relaxed">御窑博物馆 8min、陶阳里 12min，6人2台车成本低。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 地图 -->
+    <section id="map-section" class="py-20 px-6 bg-porcelain/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-brush text-3xl text-qinghua mb-2">城市纹理</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">行程地图</h2>
+                <p class="text-ink/60 text-sm">以麗枫酒店为中心 · 点击下方按钮切换每日路线</p>
+            </div>
+
+            <div class="grid lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-3 bg-white rounded-2xl shadow-xl overflow-hidden border border-qinghua/10">
+                    <div id="map" class="w-full h-[600px]"></div>
+                </div>
+                
+                <div class="space-y-3">
+                    <button class="map-day-btn active w-full" data-map-day="all">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold">全部行程</span>
+                            <i class="ri-route-line text-xl"></i>
+                        </div>
+                        <p class="text-xs mt-1 opacity-80">3天总览</p>
+                    </button>
+                    <button class="map-day-btn w-full" data-map-day="1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold">Day 1 · 抵达</span>
+                            <i class="ri-train-line text-xl"></i>
+                        </div>
+                        <p class="text-xs mt-1 opacity-80">高铁站 → 酒店 → 陶溪川</p>
+                    </button>
+                    <button class="map-day-btn w-full" data-map-day="2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold">Day 2 · 手工</span>
+                            <i class="ri-cup-line text-xl"></i>
+                        </div>
+                        <p class="text-xs mt-1 opacity-80">陶艺课 → 陶阳里 → 晚餐 → 茶馆</p>
+                    </button>
+                    <button class="map-day-btn w-full" data-map-day="3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold">Day 3 · 返程</span>
+                            <i class="ri-building-line text-xl"></i>
+                        </div>
+                        <p class="text-xs mt-1 opacity-80">御窑博物馆 → 高铁站</p>
+                    </button>
+
+                    <div class="mt-6 p-4 bg-qinghua/5 rounded-xl border border-qinghua/20">
+                        <p class="text-xs text-ink/70 leading-relaxed mb-2">
+                            <i class="ri-information-line text-qinghua mr-1"></i>
+                            🏨 大号标注为酒店，每日路线起终点都回到这里。
+                        </p>
+                        <p class="text-xs text-ink/70 leading-relaxed">
+                            建议网约车出行，6人叫两辆滴滴更舒适。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 1 -->
+    <section id="day1" class="day-section py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="day-header">
+                <span class="day-tag">DAY 01</span>
+                <p class="font-brush text-3xl text-qinghua mt-3 mb-2">瓷都初见</p>
+                <h2 class="text-4xl md:text-5xl font-bold">抵达与陶溪川夜游</h2>
+                <p class="text-ink/60 mt-3">下午到 → 入住麗枫 → 步行去陶溪川夜市</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">14:00<br/>—<br/>15:00</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="md:flex">
+                                <div class="md:w-2/5 h-48 md:h-auto bg-cover bg-center" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/72c63ef5-f95b-49d9-bff9-59bfecfc6acc/image_1780024060_1_1.jpg')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="ri-train-line text-qinghua text-xl"></i>
+                                        <span class="text-xs tracking-widest text-qinghua font-bold">ARRIVAL</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">抵达 → 入住麗枫酒店</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">高铁到「景德镇北站」，6 人叫两辆滴滴或一辆 7 座商务车，约 25 分钟到达麗枫酒店。先放行李、洗澡、在大堂喝杯茶缓一缓。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-car-line"></i> 网约车 ¥40+</span>
+                                        <span class="info-chip"><i class="ri-time-line"></i> 车程 25min</span>
+                                        <span class="info-chip"><i class="ri-bed-line"></i> Check-in</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">15:30<br/>—<br/>17:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-rest-time-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">REST</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">酒店补觉 / 房间聊天</h3>
+                                <p class="text-ink/70 leading-relaxed mb-4">高铁折腾完都累，最热的时段就别出门了。开房间空调、点冰美式外卖、刷会儿手机，养精蓄锐准备晚上的夜游。</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="info-chip"><i class="ri-temp-cold-line"></i> 避开高温</span>
+                                    <span class="info-chip"><i class="ri-cup-line"></i> 外卖咖啡</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item highlight">
+                    <div class="timeline-time">17:30<br/>—<br/>19:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card highlighted">
+                            <div class="md:flex flex-row-reverse">
+                                <div class="md:w-2/5 h-56 md:h-auto bg-cover bg-center" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/1e24c33a-64b3-459c-852c-7e35fde06af6/image_1780024024_1_1.jpg')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="px-2 py-0.5 bg-cinnabar text-white text-xs rounded">★ 重点</span>
+                                        <span class="text-xs tracking-widest text-cinnabar font-bold">HIGHLIGHT</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">陶溪川文创街区·夜市</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">从酒店<strong class="text-qinghua">步行 25 分钟</strong>或打车 5 分钟即到。旧厂房改造，傍晚不热，独立陶艺摊位上百家。这是端午景德镇最值得来的地方。</p>
+
+                                    <div class="bg-qinghua/5 rounded-lg p-4 mb-3">
+                                        <h4 class="font-bold text-sm mb-2 text-qinghua"><i class="ri-route-line"></i> 推荐动线</h4>
+                                        <p class="text-sm text-ink/70 leading-relaxed">大门进 → 美术馆侧的创意市集 → 中央广场看演出 → 周边咖啡馆歇脚 → 春秋大集（仅周五-日开放，端午有）</p>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-camera-line"></i> 出片圣地</span>
+                                        <span class="info-chip"><i class="ri-shopping-bag-line"></i> 创意夜市</span>
+                                        <span class="info-chip"><i class="ri-walk-line"></i> 酒店步行可达</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">19:30<br/>—<br/>21:00</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-restaurant-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">DINNER</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">本地菜初体验</h3>
+                                <p class="text-ink/70 leading-relaxed mb-4">推荐 <strong>古记·窑火景德菜（陶溪川假日广场店）</strong>，距酒店步行 5 分钟，瓦罐汤+辣椒炒肉是必点。或在陶溪川街区里就近吃。</p>
+                                <div class="bg-cinnabar/10 border-l-4 border-cinnabar p-4 rounded">
+                                    <p class="text-sm text-ink/80"><i class="ri-alarm-warning-line text-cinnabar"></i> <strong>辣度警告：</strong>江西菜默认辣，反复跟老板说"微微微辣"！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">21:00+</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card bg-gradient-to-br from-qinghua-deep to-qinghua text-white">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-moon-line text-yellow-300 text-xl"></i>
+                                    <span class="text-xs tracking-widest text-yellow-300 font-bold">NIGHT</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">回酒店 · 房间聊天局</h3>
+                                <p class="text-white/85 leading-relaxed mb-3">在便利店买水果、酒水、零食，回到其中一间大床房坐成一圈聊天。麗枫酒店隔音不错，但记得 23:00 后压低音量。</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="info-chip-dark"><i class="ri-goblet-line"></i> 啤酒/果酒</span>
+                                    <span class="info-chip-dark"><i class="ri-music-line"></i> 蓝牙音箱小声</span>
+                                    <span class="info-chip-dark"><i class="ri-cake-3-line"></i> 便利店水果</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 2 -->
+    <section id="day2" class="day-section py-24 px-6 bg-porcelain/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="day-header">
+                <span class="day-tag">DAY 02</span>
+                <p class="font-brush text-3xl text-qinghua mt-3 mb-2">指尖与瓷</p>
+                <h2 class="text-4xl md:text-5xl font-bold">陶艺手作 + 陶阳里漫游</h2>
+                <p class="text-ink/60 mt-3">最热下午进工作室 → 傍晚逛老街区 → 茶馆夜话</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">10:00<br/>—<br/>11:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-sun-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">MORNING</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">睡到自然醒 + 酒店早餐</h3>
+                                <p class="text-ink/70 leading-relaxed">麗枫含早，下楼吃完不慌不忙回房整理。如果不喜欢酒店早餐，附近"樊氏牛骨粉"步行 10 分钟，是景德镇早餐 TOP1。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">12:00<br/>—<br/>13:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-restaurant-2-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">LUNCH</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">假日广场快餐</h3>
+                                <p class="text-ink/70 leading-relaxed">酒店楼下假日广场，肯德基/麦当劳/小碗菜任选，吃饱准备下午的陶艺课。<strong class="text-qinghua">不建议吃太辣或太油</strong>，影响下午做手工的状态。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item highlight">
+                    <div class="timeline-time">14:00<br/>—<br/>17:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card highlighted">
+                            <div class="md:flex">
+                                <div class="md:w-2/5 h-56 md:h-auto bg-cover bg-center" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/f8abf9a2-4f72-47d2-8b7a-0792ff4aa329/image_1780024036_1_3.jpg')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="px-2 py-0.5 bg-cinnabar text-white text-xs rounded">★ 重点</span>
+                                        <span class="text-xs tracking-widest text-cinnabar font-bold">HIGHLIGHT</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">陶溪川私享陶艺半日课</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">推荐 <strong>陶公塾·烧客乐烧·陶艺体验中心</strong>（陶溪川园区 C6 栋），距酒店打车仅 8 分钟。<strong class="text-qinghua">拉坯 + 捏雕 + 釉下彩绘</strong>，3-4 小时一气呵成。</p>
+
+                                    <div class="bg-qinghua/5 rounded-lg p-4 mb-3">
+                                        <h4 class="font-bold text-sm mb-2 text-qinghua"><i class="ri-bookmark-line"></i> 预约方式</h4>
+                                        <p class="text-sm text-ink/70 leading-relaxed">小红书搜「陶公塾」或「陶溪川 陶艺体验」，提前 3 天联系老板包场。<strong>6 人小班 ¥200-400/人</strong>，烧制后可邮寄到家。</p>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-time-line"></i> 3-4 小时</span>
+                                        <span class="info-chip"><i class="ri-temp-cold-line"></i> 室内空调</span>
+                                        <span class="info-chip"><i class="ri-group-line"></i> 6 人包场</span>
+                                        <span class="info-chip"><i class="ri-gift-line"></i> 成品邮寄</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">17:30<br/>—<br/>19:00</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="md:flex flex-row-reverse">
+                                <div class="md:w-2/5 h-56 md:h-auto bg-cover bg-center" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/ce12ab3c-6119-4d55-ae8a-7ea145f3764c/image_1780034539_1_1.jpg')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="ri-ancient-gate-line text-qinghua text-xl"></i>
+                                        <span class="text-xs tracking-widest text-qinghua font-bold">EVENING</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">陶阳里历史文化街区</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">从陶艺工作室打车 12 分钟。陶阳里是 2023 年新修缮的老厂瓷坊街区，<strong class="text-qinghua">比陶溪川更有"老瓷都"的味道</strong>，人也更少。傍晚灯光亮起来后非常出片。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-image-line"></i> 极佳出片点</span>
+                                        <span class="info-chip"><i class="ri-store-line"></i> 老厂瓷坊</span>
+                                        <span class="info-chip"><i class="ri-leaf-line"></i> 人少氛围佳</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item highlight">
+                    <div class="timeline-time">19:00<br/>—<br/>20:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card highlighted">
+                            <div class="md:flex">
+                                <div class="md:w-2/5 h-56 md:h-auto bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&auto=format&fit=crop&q=70')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="ri-restaurant-2-line text-red-700 text-xl"></i>
+                                        <span class="text-xs tracking-widest text-red-700 font-bold">DINNER</span>
+                                        <span class="ml-auto text-xs px-2 py-0.5 bg-red-700 text-white rounded-full">必订位</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">陶阳里·瓷宴景德官府菜</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">逛完陶阳里直接在街区内吃晚饭，<strong class="text-red-700">步行 3 分钟到老舍茶馆</strong>，无缝衔接夜话。瓷宴是陶阳里里口碑最稳的本地菜馆，主打<strong>瓷瓶煨汤、辣椒炒肉、藜蒿炒腊肉、苦槠豆腐</strong>，6 人点 8 菜 1 汤刚好。</p>
+                                    <p class="text-xs text-ink/50 mb-3">📍 陶阳里街区内 · 人均 ¥80-100 · 端午<strong class="text-red-700">务必电话订位</strong>，否则排队 1h+</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-walk-line"></i> 步行 3min 到茶馆</span>
+                                        <span class="info-chip"><i class="ri-fire-line"></i> 微微辣可调</span>
+                                        <span class="info-chip"><i class="ri-vip-crown-line"></i> 6人包间</span>
+                                        <span class="info-chip"><i class="ri-money-cny-circle-line"></i> ¥500-600/桌</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">20:30<br/>—<br/>22:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card bg-gradient-to-br from-qinghua-deep to-qinghua text-white">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-cup-line text-yellow-300 text-xl"></i>
+                                    <span class="text-xs tracking-widest text-yellow-300 font-bold">NIGHT</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">老舍茶馆夜话</h3>
+                                <p class="text-white/85 leading-relaxed mb-3">饭后散步 3 分钟即到。陶阳里里的<strong class="text-yellow-300">老舍茶馆</strong>开到 22:30，6 人围坐一壶白茶+几样小食，是这次旅程"聊天"诉求的灵魂时刻。比酒店房间更有氛围。</p>
+                                <p class="text-white/70 text-xs mb-3">人均 ¥80-120 · 提前小红书查菜单</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="info-chip-dark"><i class="ri-leaf-line"></i> 茶+小食</span>
+                                    <span class="info-chip-dark"><i class="ri-chat-3-line"></i> 6 人围坐</span>
+                                    <span class="info-chip-dark"><i class="ri-time-line"></i> 22:30 打烊</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 3 -->
+    <section id="day3" class="day-section py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="day-header">
+                <span class="day-tag">DAY 03</span>
+                <p class="font-brush text-3xl text-qinghua mt-3 mb-2">瓷韵告别</p>
+                <h2 class="text-4xl md:text-5xl font-bold">御窑观展与返程</h2>
+                <p class="text-ink/60 mt-3">室内吹空调 · 中午吃完直奔高铁</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">09:00<br/>—<br/>10:00</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-suitcase-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">CHECKOUT</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">退房 / 寄存行李</h3>
+                                <p class="text-ink/70 leading-relaxed">麗枫前台寄存行李（免费），这样下午观展+吃饭都不用拖箱子。<strong class="text-qinghua">12:00 前必须办理退房</strong>，不然多算半天房费。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item highlight">
+                    <div class="timeline-time">10:00<br/>—<br/>12:00</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card highlighted">
+                            <div class="md:flex">
+                                <div class="md:w-2/5 h-56 md:h-auto bg-cover bg-center" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/4f7af866-c6dd-4215-a104-92d27dcf380c/image_1780024030_1_1.jpg')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="ri-building-line text-qinghua text-xl"></i>
+                                        <span class="text-xs tracking-widest text-qinghua font-bold">MUSEUM</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">御窑博物馆</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">从酒店打车 8 分钟。朱锫设计的红砖建筑，端午高温天的最佳避暑地。室内冷气强，慢慢看 1.5-2 小时刚好。</p>
+                                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded mb-3">
+                                        <p class="text-sm text-ink/80"><i class="ri-error-warning-line text-yellow-600"></i> <strong>必须提前预约：</strong>端午期间人多，提前一天微信小程序"<strong>景德镇御窑博物馆</strong>"预约门票！</p>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-snowflake-line"></i> 室内冷气</span>
+                                        <span class="info-chip"><i class="ri-camera-3-line"></i> 极致出片</span>
+                                        <span class="info-chip"><i class="ri-ticket-line"></i> 免费需预约</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">12:00<br/>—<br/>13:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="md:flex flex-row-reverse">
+                                <div class="md:w-2/5 h-48 md:h-auto bg-cover bg-center" style="background-image: url('https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/fec0622a-04b4-4c9f-ac7f-56a10655da85/image_1780024068_1_3.jpg')"></div>
+                                <div class="p-6 md:p-8 flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="ri-restaurant-2-line text-qinghua text-xl"></i>
+                                        <span class="text-xs tracking-widest text-qinghua font-bold">LUNCH</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-3">告别江西菜</h3>
+                                    <p class="text-ink/70 leading-relaxed mb-4">御窑博物馆出来步行 3 分钟到 <strong>「回家吃饭·景德家常菜」</strong>，本地家常菜典型代表。也可以选「小梁园·地道景德菜」。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="info-chip"><i class="ri-fire-line"></i> 微微微辣</span>
+                                        <span class="info-chip"><i class="ri-bowl-line"></i> 瓦罐汤必点</span>
+                                        <span class="info-chip"><i class="ri-walk-line"></i> 步行 3min</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">14:00<br/>—<br/>15:30</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-shopping-bag-3-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">SHOPPING</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">回酒店取行李 + 顺便逛古玩城</h3>
+                                <p class="text-ink/70 leading-relaxed">回酒店取行李，顺便逛<strong class="text-qinghua">楼下的国际陶瓷广场和陶瓷古玩城</strong>，挑几个手工瓷杯当伴手礼，比陶溪川价格更实在。</p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="info-chip"><i class="ri-gift-line"></i> 手工瓷杯</span>
+                                    <span class="info-chip"><i class="ri-leaf-line"></i> 茶叶礼盒</span>
+                                    <span class="info-chip"><i class="ri-money-cny-circle-line"></i> 性价比高</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">16:00+</div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="p-6 md:p-8">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ri-train-line text-qinghua text-xl"></i>
+                                    <span class="text-xs tracking-widest text-qinghua font-bold">DEPARTURE</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">出发去景德镇北站</h3>
+                                <p class="text-ink/70 leading-relaxed">建议买 <strong>17:30 之后的高铁</strong>，留足缓冲时间。从酒店打车 25 分钟到北站，端午返程车多，预留 1.5 小时最稳妥。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 餐饮速查 -->
+    <section class="py-20 px-6 bg-gradient-to-br from-qinghua-deep to-qinghua text-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-brush text-3xl text-yellow-300 mb-2">舌尖瓷都</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">酒店周边 · 餐饮速查</h2>
+                <p class="text-white/80 mt-3">麗枫酒店步行 10 分钟内可达，6 顿正餐+早茶都搞定</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="course-card">
+                    <div class="text-4xl mb-3">🍲</div>
+                    <h4 class="text-xl font-bold mb-2">古记·窑火景德菜</h4>
+                    <p class="text-white/80 text-sm leading-relaxed mb-2">陶溪川假日广场店<br/>步行 5 min · 人均 ¥60</p>
+                    <p class="text-yellow-300 text-xs">▸ 必点：辣椒炒肉、瓦罐汤</p>
+                </div>
+                <div class="course-card">
+                    <div class="text-4xl mb-3">🥣</div>
+                    <h4 class="text-xl font-bold mb-2">瓷都华姑姑民间私房菜</h4>
+                    <p class="text-white/80 text-sm leading-relaxed mb-2">曙光花苑店<br/>步行 6 min · 人均 ¥80</p>
+                    <p class="text-yellow-300 text-xs">▸ 必点：啤酒鸭、苦槠豆腐</p>
+                </div>
+                <div class="course-card">
+                    <div class="text-4xl mb-3">🍜</div>
+                    <h4 class="text-xl font-bold mb-2">樊氏牛骨粉</h4>
+                    <p class="text-white/80 text-sm leading-relaxed mb-2">早午餐首选<br/>步行 10 min · 人均 ¥20</p>
+                    <p class="text-yellow-300 text-xs">▸ 景德镇早餐 TOP1</p>
+                </div>
+                <div class="course-card">
+                    <div class="text-4xl mb-3">🍚</div>
+                    <h4 class="text-xl font-bold mb-2">九号馆赣饭团</h4>
+                    <p class="text-white/80 text-sm leading-relaxed mb-2">假日广场店<br/>步行 6 min · 人均 ¥50</p>
+                    <p class="text-yellow-300 text-xs">▸ 干净便捷的家常菜</p>
+                </div>
+                <div class="course-card">
+                    <div class="text-4xl mb-3">🥬</div>
+                    <h4 class="text-xl font-bold mb-2">老村口土菜院子</h4>
+                    <p class="text-white/80 text-sm leading-relaxed mb-2">曙光路<br/>步行 7 min · 人均 ¥70</p>
+                    <p class="text-yellow-300 text-xs">▸ 院子吃饭，氛围好</p>
+                </div>
+                <div class="course-card">
+                    <div class="text-4xl mb-3">🍵</div>
+                    <h4 class="text-xl font-bold mb-2">老舍茶馆</h4>
+                    <p class="text-white/80 text-sm leading-relaxed mb-2">陶阳里店（晚上去）<br/>打车 12 min · 人均 ¥100</p>
+                    <p class="text-yellow-300 text-xs">▸ Day 2 夜话首选</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 避坑指南 -->
+    <section id="tips" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="font-brush text-3xl text-cinnabar mb-2">前车之鉴</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">避坑与生存警告</h2>
+                <div class="w-20 h-1 bg-cinnabar mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="tip-card">
+                    <div class="tip-icon bg-red-100 text-red-600"><i class="ri-fire-line"></i></div>
+                    <h4 class="text-lg font-bold mb-2">江西菜极其辣</h4>
+                    <p class="text-ink/70 text-sm leading-relaxed">点菜千万不要逞强！全员不能吃辣的话，反复强调"<strong>微微微辣</strong>"。瓦罐汤、米粉、白切鸡是较安全选择。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon bg-blue-100 text-blue-600"><i class="ri-taxi-line"></i></div>
+                    <h4 class="text-lg font-bold mb-2">市区出行靠网约车</h4>
+                    <p class="text-ink/70 text-sm leading-relaxed">6 人出门<strong>叫两辆滴滴</strong>，或一辆 7 座商务车。市区打车便宜，每段 ¥10-25。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon bg-yellow-100 text-yellow-600"><i class="ri-sun-line"></i></div>
+                    <h4 class="text-lg font-bold mb-2">避开正午高温</h4>
+                    <p class="text-ink/70 text-sm leading-relaxed">端午景德镇白天 30°C+，<strong>11:00-15:00 尽量待室内</strong>。所有户外活动安排在傍晚后。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon bg-purple-100 text-purple-600"><i class="ri-ticket-line"></i></div>
+                    <h4 class="text-lg font-bold mb-2">御窑博物馆需预约</h4>
+                    <p class="text-ink/70 text-sm leading-relaxed">提前一天在<strong>微信小程序"景德镇御窑博物馆"</strong>预约门票，免费但限量。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon bg-pink-100 text-pink-600"><i class="ri-shield-cross-line"></i></div>
+                    <h4 class="text-lg font-bold mb-2">陶艺课提前 3 天约</h4>
+                    <p class="text-ink/70 text-sm leading-relaxed">端午老师档期紧张，<strong>千万不要现场约</strong>。小红书提前联系陶公塾或其他工作室主理人，确定时间和价格。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon bg-green-100 text-green-600"><i class="ri-money-cny-circle-line"></i></div>
+                    <h4 class="text-lg font-bold mb-2">买瓷器去古玩城</h4>
+                    <p class="text-ink/70 text-sm leading-relaxed">陶溪川的瓷器虽好但贵。<strong>酒店楼下的陶瓷古玩城</strong>性价比高，记得砍价（约 7 折）。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行前清单 -->
+    <section class="py-24 px-6 bg-porcelain/30">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-brush text-3xl text-qinghua mb-2">出发之前</p>
+                <h2 class="text-4xl md:text-5xl font-bold">行前必备清单</h2>
+                <p class="text-ink/60 mt-3 text-sm">点击勾选，本地保存进度</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 border border-qinghua/10">
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-3">
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>麗枫酒店已订（大床×2 + 双床×1）✓</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>购买高铁票（往返景德镇北站）</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>提前 3 天预约陶公塾陶艺小班课</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>御窑博物馆门票（D3 前一天预约）</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>防晒霜 + 遮阳帽 + 太阳镜</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>常用胃药（江西菜辣！）</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>易脏旧衣（拉坯会沾泥）</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>充电宝 + 拍照设备</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>滴滴/高德 App 提前充值</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" class="hidden peer">
+                        <span class="check-box"><i class="ri-check-line"></i></span>
+                        <span>给瓷器留行李箱空间</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-16 px-6 bg-qinghua-deep text-white text-center">
+        <div class="max-w-3xl mx-auto">
+            <p class="font-brush text-4xl text-yellow-300 mb-4">瓷·禅·闲</p>
+            <p class="text-white/80 mb-2">愿你们的端午，慢得像陶溪川的夜灯。</p>
+            <p class="text-white/50 text-sm mb-8">— 6 人 · 麗枫酒店 · 端午躺平计划 —</p>
+            <div class="border-t border-white/20 pt-6">
+                <p>由 <a href="https://with.woa.com/" style="color: #FFD700;" target="_blank">With</a> 通过自然语言生成</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet 地图 -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="map.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
